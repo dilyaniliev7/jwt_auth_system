@@ -27,6 +27,8 @@ export default function Login() {
         try{
             const response = await axios.post("http://127.0.0.1:8000/api/login", formData)
             setSuccessMessage("Login Successful!")
+            localStorage.setItem("accessToken", response.data.tokens.access);
+            localStorage.setItem("refreshToken", response.data.tokens.refresh)
         }
         catch(error){
             console.log("Error during Login!", error.response?.data);
